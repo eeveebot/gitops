@@ -8,4 +8,4 @@ spec:
   schedule: "0 2 * * *"
   s3Store:
     name: eevee-bot-s3store
-  image: ghcr.io/eeveebot/backupJob:latest
+  image: ghcr.io/eeveebot/backupjob:latest
