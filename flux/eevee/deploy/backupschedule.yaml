@@ -9,3 +9,4 @@ spec:
   s3Store:
     name: eevee-bot-s3store
   image: ghcr.io/eeveebot/backupjob:latest
+  imagePullPolicy: Always
