@@ -267,6 +267,7 @@ spec:
               resources:
                 requests:
                   storage: 1Gi
+            backupSchedule: eevee-bot-daily
         - name: help
           spec:
             # Number of module instances to deploy
@@ -416,6 +417,7 @@ spec:
               resources:
                 requests:
                   storage: 1Gi
+            backupSchedule: eevee-bot-daily
         - name: github
           spec:
             # Number of module instances to deploy
@@ -443,6 +445,7 @@ spec:
               resources:
                 requests:
                   storage: 1Gi
+            backupSchedule: eevee-bot-daily
         - name: tell
           spec:
             # Number of module instances to deploy
@@ -474,6 +477,7 @@ spec:
               resources:
                 requests:
                   storage: 1Gi
+            backupSchedule: eevee-bot-daily
         - name: reminders
           spec:
             # Number of module instances to deploy
@@ -508,6 +512,7 @@ spec:
               resources:
                 requests:
                   storage: 1Gi
+            backupSchedule: eevee-bot-daily
         - name: connector-irc
           spec:
             # Number of module instances to deploy
