@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Secret
+type: Opaque
+metadata:
+  name: eevee-bot-s3store-creds
+  namespace: eevee-bot
+stringData:
+  accessKeyId: ENC[AES256_GCM,data:UQ6ZrDxy5bkEU4YGgvNS/rpf4lDI0RnTGQ==,iv:bdjrugr7EojFcErTuvugrfAwnd7da8tmslMlDK7jr6k=,tag:spv494k11SOulfUBrbA7vw==,type:str]
+  secretAccessKey: ENC[AES256_GCM,data:V6+EESeIaPFPmwHan+aMaawffTOnXJaz7S4bd4mOOA==,iv:RyYapPhJ0WOVavl6sp57cEi/kZxWjB06pB64ZD4EM4U=,tag:moRiyC4793egUmEcaV10gg==,type:str]
+sops:
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB6SlltMzlwMksrWnliZlFu
+        c1RTaFBidS9DcCtOMDlGcVFZZmZldmdkV2dvCjlPbU9oZC9hbWZBTWUrK3RmVjBP
+        b21uZ1B2MTNsaUx0b1ptbzFSTS9XVU0KLS0tIEJVU1RqT1gxd0FScC92ZmxKQXpF
+        dXNiNUxrU2ZjWm9nVDVnTjNXaHV0RU0K83q8kA+YGbvUOHlFTCEflOfOJIXEVdhw
+        v1QosXXZr8yh/ZpyvZegXMhvJyAd+5AgXJdYElmXhAm1Lb2yYhvOZQ==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1cgrs4dhzusfgkqg5dcyepzpfttlf3cppjd3zuv0l4qju7cmq7fpsqltd7r
+  encrypted_regex: ^(data|stringData|endpoint|bucket)$
+  lastmodified: "2026-12-08T20:53:57Z"
+  mac: ENC[AES256_GCM,data:92Oekv48QxqyhRUa90otBqtZfoQAuLWHfdZL/nJy7/l/3AB+ZlI80+ylLUZaNsiINGcY7Ouq11RQJTJqvmqp/RCK9kaD7q4CPkxs8d6xp/mefltTHGivhZyuho+Kb567egGLbtjVR4a+kSCPAlD0oqQHpL5fZ3NZBDLGdl4Bf/c=,iv:zF70sUH64z8dI/FU7Xj7MWuTEBUYuQju5TLIcYL3KQY=,tag:/9MN9ZrPby+dqw+40ywk8A==,type:str]
+  version: 3.13.3
+---
+apiVersion: eevee.bot/v1
+kind: S3Store
+metadata:
+  name: eevee-bot-s3store
+  namespace: eevee-bot
+spec:
+  endpoint: ENC[AES256_GCM,data:MUy9nZbXjuNqGzAf/XoDYBrBLcpJ8K/2toOOHpJnkhurOp1EgEQ=,iv:2CrrxW2PP1O4PXYoBPLq1LcIv0WeUYsBvXDMb3C5a3E=,tag:vJBAyRiFLS8jERkigzkghw==,type:str]
+  accessId:
+    secretKeyRef:
+      secret:
+        name: eevee-bot-s3store-creds
+      key: accessKeyId
+  accessKey:
+    secretKeyRef:
+      secret:
+        name: eevee-bot-s3store-creds
+      key: secretAccessKey
+  bucket: ENC[AES256_GCM,data:tzOlc9ea+9i4mnJEpeRU8L19YqAe2pZXyTdLbyGkjoiagNd8lQDq/MUoBE3FHpctzOb9kSbu,iv:eAVgPU00j6j/8HIQKg7hOUIZY/nuy0hay3vi3bGAtKc=,tag:ihbB6vkC9liEPhsgS+hlnQ==,type:str]
+  prefix: eevee/
+  pathStyle: true
+sops:
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB6SlltMzlwMksrWnliZlFu
+        c1RTaFBidS9DcCtOMDlGcVFZZmZldmdkV2dvCjlPbU9oZC9hbWZBTWUrK3RmVjBP
+        b21uZ1B2MTNsaUx0b1ptbzFSTS9XVU0KLS0tIEJVU1RqT1gxd0FScC92ZmxKQXpF
+        dXNiNUxrU2ZjWm9nVDVnTjNXaHV0RU0K83q8kA+YGbvUOHlFTCEflOfOJIXEVdhw
+        v1QosXXZr8yh/ZpyvZegXMhvJyAd+5AgXJdYElmXhAm1Lb2yYhvOZQ==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1cgrs4dhzusfgkqg5dcyepzpfttlf3cppjd3zuv0l4qju7cmq7fpsqltd7r
+  encrypted_regex: ^(data|stringData|endpoint|bucket)$
+  lastmodified: "2026-12-08T20:53:57Z"
+  mac: ENC[AES256_GCM,data:92Oekv48QxqyhRUa90otBqtZfoQAuLWHfdZL/nJy7/l/3AB+ZlI80+ylLUZaNsiINGcY7Ouq11RQJTJqvmqp/RCK9kaD7q4CPkxs8d6xp/mefltTHGivhZyuho+Kb567egGLbtjVR4a+kSCPAlD0oqQHpL5fZ3NZBDLGdl4Bf/c=,iv:zF70sUH64z8dI/FU7Xj7MWuTEBUYuQju5TLIcYL3KQY=,tag:/9MN9ZrPby+dqw+40ywk8A==,type:str]
+  version: 3.13.3

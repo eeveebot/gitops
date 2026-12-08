@@ -1,0 +1,11 @@
+---
+apiVersion: eevee.bot/v1
+kind: BackupSchedule
+metadata:
+  name: eevee-bot-daily
+  namespace: eevee-bot
+spec:
+  schedule: "0 2 * * *"
+  s3Store:
+    name: eevee-bot-s3store
+  image: ghcr.io/eevee/backup:latest

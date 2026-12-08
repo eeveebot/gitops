@@ -2,12 +2,14 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- namespace.yaml
-- helmrepo.yaml
+- backupschedule.yaml
 - crds.yaml
-- eevee.yaml
-- operator-api-token.sops.yaml
-- weather-secrets.sops.yaml
-- urltitle-secrets.sops.yaml
 - eevee-bot-connector-discord-secrets.sops.yaml
+- eevee.yaml
 - github-secrets.sops.yaml
+- helmrepo.yaml
+- namespace.yaml
+- operator-api-token.sops.yaml
+- s3store.sops.yaml
+- urltitle-secrets.sops.yaml
+- weather-secrets.sops.yaml
